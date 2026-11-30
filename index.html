@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Индонезия · задачи поездки</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d10'/%3E%3Cpath d='M32 13c8 0 13 5 13 12 0 5-3 8-7 10 6 2 10 6 10 12H16c0-6 4-10 10-12-4-2-7-5-7-10 0-7 5-12 13-12z' fill='%232dd4bf'/%3E%3C/svg%3E">
+<meta name="theme-color" id="themeColor" content="#0d0d10">
+<script>try{if(localStorage.getItem("id_trip_theme")==="light"){document.documentElement.setAttribute("data-theme","light");document.getElementById("themeColor").setAttribute("content","#f4f5f7");}}catch(e){}</script>
+<style>
+:root{--bg:#0d0d10;--card:#17171c;--card2:#1e1e25;--line:#2a2a33;--txt:#ececf1;--dim:#8b8b98;--acc:#2dd4bf;--acc2:#0e7490;--ok:#3ddc84;--warn:#ffb020;--bad:#ff5d73}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:26px 16px 90px}
+h1{font-size:26px;letter-spacing:-.4px;margin:0 0 4px}
+.sub{color:var(--dim);font-size:13px}
+.subrow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:18px}
+.subrow .sub{margin-bottom:0}
+.theme-btn{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:6px 11px;font-size:14px;line-height:1;color:var(--txt);cursor:pointer;flex:0 0 auto}
+.theme-btn:hover{border-color:#4a4a57}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat .v{font-size:22px;font-weight:600;line-height:1.2}
+.stat .l{font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card2);color:#c9c9d4;border-radius:20px;padding:7px 13px;font-size:13px;cursor:pointer;user-select:none}
+.chip:hover{border-color:#4a4a57}
+.chip.on{border-color:#4b5563;color:#fff;background:#2c2d36;font-weight:600}
+.chip .n{color:var(--dim);font-size:11.5px;margin-left:5px}
+input,select,textarea,button{font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:#4a4a57}
+input::placeholder,textarea::placeholder{color:#6b6b78}
+button{cursor:pointer}
+.btn{background:var(--acc);border-color:var(--acc);color:#062724;font-weight:700;padding:9px 16px;border-radius:10px}
+.btn.ghost{background:var(--card2);border-color:var(--line);color:#c9c9d4;font-weight:500}
+.btn.small{padding:6px 11px;font-size:13px}
+.search{flex:1;min-width:180px}
+.filters{display:flex;flex-direction:column;gap:10px}
+.lbl{font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field span{font-size:11.5px;color:var(--dim)}
+.field input,.field select{width:100%}
+#groups{display:flex;flex-direction:column;gap:12px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.grp-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.grp-tools{display:flex;align-items:center;gap:10px;padding:10px 12px;flex-wrap:wrap}
+.grp-prog{font-size:12px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.grp-bar{width:70px;height:5px;border-radius:3px;background:var(--card2);overflow:hidden;flex:0 0 auto}
+.grp-bar i{display:block;height:100%;background:var(--ok)}
+.tabs-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 200px;min-width:0;padding:2px}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--card2);color:#c9c9d4;border-radius:10px;padding:7px 12px;font-size:13.5px;cursor:pointer;user-select:none}
+.tab:hover{border-color:#4a4a57}
+.tab.on{border-color:#4b5563;color:#fff;background:#2c2d36;font-weight:600}
+.tab .n{color:var(--dim);font-size:11.5px;margin-left:6px}
+.tab.on .n{color:#c9c9d4}
+.tab.add{border-style:dashed;color:var(--dim)}
+.grp-rename{padding:0 14px 12px;display:flex;gap:8px;flex-wrap:wrap}
+.grp-rename input{flex:1 1 160px}
+.task{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px 14px;display:flex;gap:12px;align-items:flex-start}
+.task.done{opacity:.55}
+.task.waiting{background:rgba(255,176,32,.10);border-color:rgba(255,176,32,.38)}
+.task.waiting .actions select[data-act="status"]{color:var(--warn);font-weight:600}
+.cb{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid #4a4a57;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:1px;transition:.15s}
+.cb:hover{border-color:var(--acc)}
+.cb.on{background:var(--ok);border-color:var(--ok);color:#0d0d10;font-weight:700}
+.cb span{font-size:15px;line-height:1}
+.body{flex:1;min-width:0}
+.title{font-size:15.5px;font-weight:500;word-break:break-word}
+.task.done .title{text-decoration:line-through;text-decoration-color:#6b6b78}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;align-items:center}
+.badge{font-size:11.5px;padding:3px 8px;border-radius:7px;background:var(--card2);color:var(--dim);border:1px solid var(--line);white-space:nowrap}
+.badge.trk{color:#7fe4d8;border-color:rgba(45,212,191,.35)}
+.badge.over{color:#ff8fa3;border-color:rgba(255,93,115,.45);background:rgba(255,93,115,.10)}
+.badge.soon{color:#ffd08a;border-color:rgba(255,176,32,.4)}
+.note{font-size:13px;color:var(--dim);margin-top:7px;white-space:pre-wrap;word-break:break-word}
+.note a{color:var(--acc);word-break:break-all}
+.actions{display:flex;gap:8px;flex:0 0 auto;align-items:center;align-self:flex-start;flex-wrap:wrap;justify-content:flex-end}
+.actions select{font-size:12.5px;padding:6px 8px;max-width:150px}
+.icon{background:none;border:none;color:#6b6b78;font-size:16px;padding:4px 4px;cursor:pointer;line-height:1}
+.icon:hover{color:var(--txt)}
+.icon.del-confirm{color:#ff6b81;font-size:12px;border:1px solid rgba(255,45,85,.5);border-radius:8px;padding:4px 8px;white-space:nowrap}
+.empty{color:var(--dim);text-align:center;padding:34px 10px;font-size:14px}
+.form{display:none;flex-direction:column;gap:10px}
+.form.open{display:flex}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:12px;color:var(--dim)}
+.sync{font-size:12.5px;color:var(--dim)}
+.sync.ok{color:var(--ok)}
+.sync.err{color:#ff6b81}
+details summary{cursor:pointer;color:var(--dim);font-size:13px;padding:4px 0}
+details[open] summary{margin-bottom:10px}
+.calc{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:13.5px}
+.calc .c{display:flex;gap:8px;align-items:baseline}
+.calc .c b{color:var(--txt);font-weight:600}
+.calc .k{color:var(--dim);min-width:0}
+.warns{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.w{margin:0;font-size:13px;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:#c9c9d4}
+.w.ok{border-color:rgba(61,220,132,.35);background:rgba(61,220,132,.07)}
+.w.warn{border-color:rgba(255,176,32,.4);background:rgba(255,176,32,.08)}
+.w.bad{border-color:rgba(255,93,115,.5);background:rgba(255,93,115,.09)}
+.src{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.src li{color:var(--dim)}
+.src a{color:var(--acc);word-break:break-all}
+footer{color:var(--dim);font-size:12px;text-align:center;margin-top:22px;line-height:1.7}
+[data-theme="light"]{
+  --bg:#f4f5f7;--card:#ffffff;--card2:#eff0f4;--line:#e2e3ea;--txt:#16161c;--dim:#6a6a76;--acc:#0f766e;--ok:#12a150;--warn:#b26b00;--bad:#c81e44
+}
+[data-theme="light"] .chip{color:#3a3a44}
+[data-theme="light"] .chip:hover{border-color:#c2c3cc}
+[data-theme="light"] .chip.on{color:#16161c;background:#dcdee5;border-color:#a3a4ae}
+[data-theme="light"] .tab{color:#3a3a44}
+[data-theme="light"] .tab:hover{border-color:#c2c3cc}
+[data-theme="light"] .tab.on{color:#16161c;background:#dcdee5;border-color:#a3a4ae}
+[data-theme="light"] .btn{color:#fff}
+[data-theme="light"] .cb{border-color:#c6c7d0}
+[data-theme="light"] .task.done .title{text-decoration-color:#a0a0aa}
+[data-theme="light"] .badge.trk{color:#0b6b62}
+[data-theme="light"] .badge.over{color:#c81e44}
+[data-theme="light"] .badge.soon{color:#8a5300}
+[data-theme="light"] .task.waiting{background:rgba(255,176,32,.16);border-color:rgba(178,107,0,.35)}
+[data-theme="light"] .icon{color:#8a8a96}
+[data-theme="light"] .w{color:#2a2a34}
+@media print{
+  .theme-btn,.filters,.tabs-row,#trackForm,.actions,.cb,.form,details:not([open]),.no-print{display:none!important}
+  body{background:#fff;color:#000}
+  .wrap{max-width:none;padding:0}
+  .panel,.grp,.task{background:#fff;border-color:#bbb;break-inside:avoid}
+  .stat,.grp{background:#fff}
+}
+@media(max-width:640px){
+  .wrap{padding:20px 12px 80px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:8px}
+  #search,#addToggle{flex:1 1 100%;width:100%}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .task{flex-wrap:wrap;padding:12px}
+  .actions{width:100%;justify-content:flex-end;margin-top:2px}
+  .actions select{max-width:46%}
+  h1{font-size:22px}
+  .tabs{flex-wrap:wrap;overflow:visible}
+  .grp-tools{padding:10px 12px;gap:6px}
+  .grp-bar{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Индонезия</h1>
+  <div class="subrow">
+    <div class="sub" id="tripLine">Загрузка…</div>
+    <button class="theme-btn" id="themeBtn" type="button" title="Светлая тема">☀️</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v" id="st-total">0</div><div class="l">Всего</div></div>
+    <div class="stat"><div class="v" id="st-active">0</div><div class="l">Не начато</div></div>
+    <div class="stat"><div class="v" id="st-wait">0</div><div class="l">Ожидают</div></div>
+    <div class="stat"><div class="v" id="st-done">0</div><div class="l">Готово</div></div>
+  </div>
+
+  <details class="panel" id="datesPanel" open>
+    <summary>Даты поездки, паспорт и расчёты</summary>
+    <div class="grid3">
+      <label class="field"><span>Вылет</span><input type="date" id="d-start"></label>
+      <label class="field"><span>Возврат (план)</span><input type="date" id="d-end"></label>
+      <label class="field"><span>Паспорт действителен до</span><input type="date" id="d-passport"></label>
+    </div>
+    <div class="calc" id="calc"></div>
+    <div class="warns" id="warnBox"></div>
+  </details>
+
+  <div class="panel">
+    <div class="filters">
+      <div>
+        <div class="lbl">Статус</div>
+        <div class="row" id="statusChips"></div>
+      </div>
+      <div class="row">
+        <input id="search" class="search" placeholder="Поиск по названию и заметке">
+        <button class="btn" id="addToggle">＋ Задача</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="padding:10px">
+    <div class="tabs-row">
+      <div class="tabs" id="tabs"></div>
+    </div>
+    <div class="row" id="trackForm" style="display:none;margin-top:10px">
+      <input id="newTrack" placeholder="Название папки" style="flex:1;min-width:160px" autocomplete="off">
+      <button class="btn ghost small" id="saveTrack">Создать</button>
+    </div>
+  </div>
+
+  <div class="panel form" id="form">
+    <input id="f-title" placeholder="Название задачи" autocomplete="off">
+    <div class="grid2">
+      <label class="field"><span>Папка</span><select id="f-track"></select></label>
+      <label class="field"><span>Срок</span><input type="date" id="f-due"></label>
+    </div>
+    <textarea id="f-note" rows="3" placeholder="Заметка, ссылки, детали (необязательно)"></textarea>
+    <div class="row">
+      <button class="btn" id="saveTask">Сохранить</button>
+      <button class="btn ghost" id="cancelTask">Отмена</button>
+      <span class="hint" id="formHint"></span>
+    </div>
+  </div>
+
+  <div id="groups"></div>
+
+  <details class="panel" id="rulesPanel">
+    <summary>Правила въезда и источники</summary>
+    <ul class="src">
+      <li><b>Безвизовый въезд до 30 дней</b> для граждан Беларуси (с 9 июля 2026). День въезда считается первым, продлить нельзя. <a href="https://www.indonesia.mfa.gov.by/be/embassy/news/d930943129c460b8.html" target="_blank" rel="noopener">indonesia.mfa.gov.by</a></li>
+      <li><b>e-VOA (B1)</b>, если едете дольше 30 дней: 500 000 IDR, 30 дней + одно продление на 30, виза действует 90 дней с выдачи. <a href="https://evisa.imigrasi.go.id/" target="_blank" rel="noopener">evisa.imigrasi.go.id</a> · <a href="https://imigrasi.go.id/wna/daftar-visa-indonesia/B1" target="_blank" rel="noopener">описание B1</a></li>
+      <li><b>Карта прибытия All Indonesia</b> — обязательна для всех, бесплатно, заполняется за 3 дня до прилёта. <a href="https://allindonesia.imigrasi.go.id/" target="_blank" rel="noopener">allindonesia.imigrasi.go.id</a></li>
+      <li><b>Сбор Бали</b> — 150 000 IDR с человека, только безналично, один раз за поездку. <a href="https://lovebali.baliprov.go.id/" target="_blank" rel="noopener">lovebali.baliprov.go.id</a></li>
+      <li><b>Паспорт</b> — действителен не менее 6 месяцев на день въезда, плюс обратный билет или билет в третью страну.</li>
+    </ul>
+    <p class="hint" style="margin-top:12px">Данные проверены 30 ноября 2026 года. Правила меняются: перед вылетом перепроверять на сайтах иммиграции, а не по этой странице. Это не юридическая консультация.</p>
+  </details>
+
+  <details class="panel">
+    <summary>Синхронизация с телефоном</summary>
+    <div class="lbl">Приватный гист GitHub</div>
+    <div class="grid2">
+      <input id="ghToken" type="password" placeholder="Токен GitHub (repo + gist)" autocomplete="off">
+      <input id="ghGist" placeholder="ID гиста (можно оставить пустым)" autocomplete="off">
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn ghost small" id="syncSave">Сохранить доступ</button>
+      <button class="btn ghost small" id="syncPull">Загрузить из облака</button>
+      <button class="btn ghost small" id="syncPush">Выгрузить в облако</button>
+    </div>
+    <div class="sync" id="syncStatus" style="margin-top:8px">Синхронизация не подключена — задачи живут только в этом браузере.</div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn ghost small" id="exportBtn">Экспорт JSON</button>
+      <label class="btn ghost small" style="display:inline-block">Импорт JSON<input id="importFile" type="file" accept="application/json" style="display:none"></label>
+    </div>
+    <p class="hint">Токен хранится только в этом браузере и в экспорт не попадает. Без облака задачи видны на одном устройстве.</p>
+  </details>
+
+  <footer>Данные хранятся в localStorage этого браузера · тёмная/светлая тема · работает офлайн<br>Страница-трекер для поездки 21 декабря — середина января</footer>
+</div>
+
+<script>
+"use strict";
+
+const STATUSES = [
+  {id:"todo", title:"Не начато"},
+  {id:"waiting", title:"Ожидают"},
+  {id:"done", title:"Готово"}
+];
+const STATUS_MAP = {idea:"todo", todo:"todo", doing:"todo", waiting:"waiting", done:"done", dropped:"todo"};
+const KEY = "id_trip_v1";
+const ALL_TAB = "*";
+const TOKEN_KEY = "id_trip_gh_token";
+const GIST_KEY = "id_trip_gist_id";
+const THEME_KEY = "id_trip_theme";
+const FILE_NAME = "indonesia-trip-state.json";
+
+let state = null;
+let filters = {status:"all", q:""};
+let editingId = null;
+let activeTrack = ALL_TAB;
+let pendingDelete = null;
+let pendingTrackDelete = null;
+let renaming = null;
+let saveTimer = null;
+
+/* ---------- dates (UTC, календарные дни) ---------- */
+
+function isoToUTC(s){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+  if(!m) return null;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return isNaN(d.getTime()) ? null : d;
+}
+function utcToISO(d){
+  return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+}
+function todayUTC(){
+  const n = new Date();
+  return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()));
+}
+function addDays(d, n){
+  const x = new Date(d.getTime());
+  x.setUTCDate(x.getUTCDate() + n);
+  return x;
+}
+function addMonthsClamped(d, n){
+  const y = d.getUTCFullYear(), m = d.getUTCMonth() + n;
+  const first = new Date(Date.UTC(y, m, 1));
+  const lastDay = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), Math.min(d.getUTCDate(), lastDay)));
+}
+function diffDays(a, b){ return Math.round((a - b) / 86400000); }
+function fmtISO(s){
+  const d = isoToUTC(s);
+  if(!d) return "";
+  return String(d.getUTCDate()).padStart(2, "0") + "." + String(d.getUTCMonth() + 1).padStart(2, "0") + "." + d.getUTCFullYear();
+}
+function fmtLong(s){
+  const d = isoToUTC(s);
+  if(!d) return "";
+  return d.toLocaleDateString("ru-RU", {day:"numeric", month:"long", year:"numeric", timeZone:"UTC"});
+}
+function daysText(n){
+  const a = Math.abs(n) % 100, b = Math.abs(n) % 10;
+  if(a >= 11 && a <= 14) return "дней";
+  if(b === 1) return "день";
+  if(b >= 2 && b <= 4) return "дня";
+  return "дней";
+}
+function uid(prefix){ return prefix + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function nowISO(){ return new Date().toISOString(); }
+
+/* ---------- state ---------- */
+
+function seedState(){
+  const trk = [];
+  const mkTrack = name => { const id = uid("trk"); trk.push({id:id, name:name, createdAt:nowISO()}); return id; };
+  const docs = mkTrack("Документы и въезд");
+  const travel = mkTrack("Билеты и маршрут");
+  const stay = mkTrack("Жильё");
+  const money = mkTrack("Деньги и связь");
+  const health = mkTrack("Здоровье и страховка");
+  const gear = mkTrack("Вещи");
+  const home = mkTrack("Дом и работа");
+  const ideas = mkTrack("Идеи и места");
+
+  const t = nowISO();
+  const mk = (title, track, auto, note) => ({
+    id: uid("task"), title: title, track: track, status: "todo",
+    due: "", auto: auto || null, note: note || "",
+    createdAt: t, updatedAt: t
+  });
+
+  const tasks = [
+    mk("Проверить срок действия паспорта", docs, "start-21", "Для въезда паспорт должен быть действителен не менее 6 месяцев на день въезда — минимум до 21 июня 2027. Вписать дату окончания в блок «Даты поездки» выше."),
+    mk("Проверить, укладываемся ли в 30 безвизовых дней", docs, "start-18", "С 9 июля 2026 гражданам Беларуси виза для туризма до 30 дней не нужна. День въезда — первый, продлить нельзя. Если возврат позже 19 января — нужна e-VOA."),
+    mk("Если дольше 30 дней — оформить e-VOA (B1)", docs, "start-12", "evisa.imigrasi.go.id — 500 000 IDR, 30 дней + одно продление на 30. Виза действует 90 дней с выдачи, въезд однократный. Нужны: скан паспорта, фото, адрес жилья, обратный билет."),
+    mk("Заполнить карту прибытия All Indonesia", docs, "start-2", "Обязательна для всех, бесплатно, открывается за 3 дня до прилёта: allindonesia.imigrasi.go.id. Заменяет бумажную декларацию и e-CD. Сохранить QR-код офлайн."),
+    mk("Оплатить сбор Бали (если летим через Бали)", docs, "start-7", "150 000 IDR с человека, только безналично: lovebali.baliprov.go.id. Онлайн до вылета быстрее, чем на стойке в аэропорту."),
+    mk("Офлайн-копии документов", docs, "start-5", "Паспорт, билеты, брони, страховка — PDF в телефон и одна бумажная копия в рюкзак. Отдельно фото паспорта в заметках."),
+
+    mk("Купить авиабилеты туда и обратно", travel, "start-21", "Обратный билет обязателен для безвизового въезда — сохранить PDF и подтверждение."),
+    mk("Согласовать маршрут с друзьями", travel, "start-16", "Острова, даты, где и когда встречаемся, кто что бронирует. Записать итог в «Идеи и места»."),
+    mk("Внутренние перелёты и паромы", travel, "start-12", "Бали — Ломбок, Бали — Гили, Ява. Fast boat и паромы на Новый год разбирают заранее."),
+    mk("Трансфер из аэропорта до жилья", travel, "start-5", "Grab/Gojek работают в аэропорту Бали, но с ограничениями по зоне. Проверить, отель не предлагает свой трансфер."),
+    mk("Проверить багажные нормы", travel, "start-10", "У AirAsia, Lion, Citilink багаж отдельно; ручная кладь обычно 7 кг. Докупка багажа онлайн дешевле, чем в аэропорту."),
+
+    mk("Забронировать жильё на первые ночи", stay, "start-14", "Хотя бы первая и последняя ночь — чтобы был адрес для карты прибытия."),
+    mk("Забронировать остальные ночи", stay, "start-10", "Декабрь — высокий сезон и Новый год: цены растут, хорошее разбирают."),
+    mk("Сохранить точные адреса жилья", stay, "start-3", "Адрес нужен в All Indonesia и при въезде. Скопировать в одну заметку."),
+
+    mk("Сообщить банку о поездке", money, "start-10", "Включить операции за рубежом, проверить лимиты и что карта Visa/Mastercard работает в Индонезии."),
+    mk("Наличные рупии и обмен", money, "start-3", "В аэропорту курс хуже. Банкоматы BCA/Mandiri выдают IDR; в кафе и на рынках часто только наличные."),
+    mk("Интернет: eSIM или местная SIM", money, "start-7", "eSIM проще купить до вылета. Местная Telkomsel требует регистрации IMEI телефона — бесплатно в официальном салоне при покупке SIM."),
+    mk("Установить приложения", money, "start-5", "Grab/Gojek (такси и доставка), офлайн-карты Google Maps, Google Translate (индонезийский), калькулятор курса."),
+
+    mk("Медицинская страховка", health, "start-21", "Покрытие должно включать Индонезию. Проверить, входят ли серфинг, байк и треккинг — иногда это отдельная опция."),
+    mk("Уточнить прививки у врача", health, "start-21", "Обязательных для Индонезии нет. Обычно советуют гепатит A и брюшной тиф. Это не консультация — спросить врача заранее, часть вакцин ставится курсом."),
+    mk("Собрать аптечку", health, "start-5", "Обезболивающее, от диареи, антигистаминное, пластыри, антисептик, репеллент от комаров (денге). Личные лекарства — с запасом, в оригинальной упаковке."),
+    mk("Учесть сезон дождей", health, "start-16", "Декабрь — январь в Индонезии сезон дождей: короткие сильные ливни почти каждый день. Дождевик, быстросохнущая одежда, водонепроницаемый чехол."),
+
+    mk("Собрать рюкзак по списку", gear, "start-7", "Одежда на жару + одна тёплая вещь (ночью на вулканах холодно), купальник, полотенце, санскрин SPF50 риф-сейф."),
+    mk("Адаптер и зарядки", gear, "start-7", "Розетки типа C/F, 230 В. Из Беларуси нужен переходник; взять один тройник на всех."),
+    mk("Обувь для треккинга", gear, "start-10", "Если планируются Бромо или Иджен — закрытая обувь и куртка: до рассвета там около 5–10 °C."),
+
+    mk("Предупредить «Дароль» об отсутствии", home, "start-14", "21 декабря — понедельник. Пятничные отчёты на время поездки отдать заранее или договориться о переносе."),
+    mk("Оплатить счета и подписки", home, "start-5", "Что списывается в конце декабря и в январе — оплатить или поставить автоплатёж."),
+    mk("Ключи, растения, соседи", home, "start-3", "Договориться, кто поливает и забирает почту."),
+    mk("Бэкап телефона и ноутбука", home, "start-5", "Фото поездки не должны зависеть от одного устройства."),
+
+    mk("Собрать список мест и активностей", ideas, null, "Кидать сюда ссылки и идеи от друзей, потом разложим по маршруту."),
+    mk("Где встречаем Новый год", ideas, "start-12", "Определиться с городом и бронью до конца ноября — лучшие места уходят."),
+    mk("Сверить визовые правила у друзей", ideas, null, "У друзей может быть другое гражданство: безвизовый режим и e-VOA касаются граждан Беларуси, остальным проверять отдельно.")
+  ];
+
+  return {
+    app: "id-trip", version: 1, updatedAt: nowISO(),
+    trip: {start: "2026-12-21", end: "2027-01-15", passportUntil: ""},
+    tracks: trk,
+    tasks: tasks
+  };
+}
+
+function defaultState(){
+  return {app:"id-trip", version:1, updatedAt:nowISO(),
+    trip:{start:"", end:"", passportUntil:""}, tracks:[], tasks:[]};
+}
+
+function normalizeAuto(v){
+  return /^(start|end)([+-]\d{1,3})?$/.test(String(v || "")) ? String(v) : null;
+}
+
+function migrate(d){
+  if(!d || typeof d !== "object") throw new Error("не объект");
+  const out = defaultState();
+  out.trip.start = isoToUTC(d.trip && d.trip.start) ? d.trip.start : "";
+  out.trip.end = isoToUTC(d.trip && d.trip.end) ? d.trip.end : "";
+  out.trip.passportUntil = isoToUTC(d.trip && d.trip.passportUntil) ? d.trip.passportUntil : "";
+  out.tracks = Array.isArray(d.tracks) ? d.tracks.filter(x => x && x.id && x.name).map(x => ({id:String(x.id), name:String(x.name), createdAt:x.createdAt || nowISO()})) : [];
+  const trackOk = id => out.tracks.some(tr => tr.id === id);
+  const tasks = Array.isArray(d.tasks) ? d.tasks : [];
+  out.tasks = tasks.filter(x => x && x.title).map(x => {
+    const auto = normalizeAuto(x.auto);
+    let due = isoToUTC(x.due) ? x.due : "";
+    const status = STATUSES.some(s => s.id === x.status) ? x.status : (STATUS_MAP[x.status] || "todo");
+    let track = x.track || "";
+    if(track && !trackOk(track)){
+      const name = String(track).trim();
+      if(name){
+        let found = out.tracks.find(tr => tr.name.toLowerCase() === name.toLowerCase());
+        if(!found){ found = {id: uid("trk"), name: name, createdAt: nowISO()}; out.tracks.push(found); }
+        track = found.id;
+      } else track = "";
+    }
+    return {
+      id: x.id ? String(x.id) : uid("task"),
+      title: String(x.title),
+      track: track,
+      status: status,
+      due: auto ? "" : due,
+      auto: auto,
+      note: x.note ? String(x.note) : "",
+      createdAt: x.createdAt || nowISO(),
+      updatedAt: x.updatedAt || x.createdAt || nowISO(),
+      doneAt: status === "done" ? (x.doneAt || null) : null
+    };
+  });
+  out.updatedAt = d.updatedAt || nowISO();
+  return out;
+}
+
+function load(){
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch(e){}
+  if(raw){
+    let d = null;
+    try { d = JSON.parse(raw); } catch(e){ d = null; }
+    if(d){
+      try { state = migrate(d); return; }
+      catch(e){
+        try { localStorage.setItem(KEY + "_backup_" + Date.now(), raw); } catch(_){}
+        try { console.error("migrate failed", e); } catch(_){}
+      }
+    }
+  }
+  state = seedState();
+  persistLocal();
+}
+
+function persistLocal(){
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+}
+
+function touch(){
+  state.updatedAt = nowISO();
+  persistLocal();
+  render();
+  schedulePush();
+}
+
+/* ---------- derived ---------- */
+
+function dueFor(t){
+  if(t.auto){
+    const m = /^(start|end)([+-]\d{1,3})?$/.exec(t.auto);
+    if(m){
+      const base = m[1] === "start" ? isoToUTC(state.trip.start) : isoToUTC(state.trip.end);
+      if(base) return utcToISO(addDays(base, m[2] ? parseInt(m[2], 10) : 0));
+    }
+  }
+  return t.due || "";
+}
+function tripStart(){ return isoToUTC(state.trip.start); }
+function tripEnd(){ return isoToUTC(state.trip.end); }
+function visaLastDay(){ const s = tripStart(); return s ? addDays(s, 29) : null; }
+function passportNeed(){ const s = tripStart(); return s ? addMonthsClamped(s, 6) : null; }
+function trackName(id){ if(!id) return ""; const t = state.tracks.find(x => x.id === id); return t ? t.name : ""; }
+function relText(due){
+  const d = isoToUTC(due);
+  if(!d) return "";
+  const n = diffDays(d, todayUTC());
+  if(n === 0) return "сегодня";
+  if(n === 1) return "завтра";
+  if(n > 1) return "через " + n + " " + daysText(n);
+  return "просрочено на " + Math.abs(n) + " " + daysText(n);
+}
+function isOverdue(t){
+  if(t.status === "done") return false;
+  const d = isoToUTC(dueFor(t));
+  return !!d && d < todayUTC();
+}
+
+/* ---------- rendering ---------- */
+
+function renderTrip(){
+  const s = tripStart(), e = tripEnd();
+  document.getElementById("d-start").value = state.trip.start || "";
+  document.getElementById("d-end").value = state.trip.end || "";
+  document.getElementById("d-passport").value = state.trip.passportUntil || "";
+
+  const parts = [];
+  if(s) parts.push("вылет " + fmtLong(state.trip.start));
+  if(e) parts.push("возврат " + fmtLong(state.trip.end));
+  let line = parts.join(" · ") || "Даты поездки не заданы";
+  if(s){
+    const n = diffDays(s, todayUTC());
+    if(n > 0) line += " · до вылета " + n + " " + daysText(n);
+    else if(n === 0) line += " · вылет сегодня";
+    else line += " · вылет был " + Math.abs(n) + " " + daysText(Math.abs(n)) + " назад";
+  }
+  document.getElementById("tripLine").textContent = line;
+
+  const calc = [];
+  if(s && e){
+    const days = diffDays(e, s) + 1;
+    calc.push({k:"В Индонезии:", v: days + " " + daysText(days) + " (" + fmtISO(state.trip.start) + " — " + fmtISO(state.trip.end) + ")"});
+  }
+  if(s){
+    calc.push({k:"Крайний день выезда по безвизовому въезду:", v: fmtISO(utcToISO(visaLastDay())) + " (30 дней с дня въезда)"});
+    calc.push({k:"Паспорт должен быть действителен минимум до:", v: fmtISO(utcToISO(passportNeed()))});
+  }
+  document.getElementById("calc").innerHTML = calc.map(c =>
+    '<div class="c"><span class="k">' + esc(c.k) + '</span><b>' + esc(c.v) + "</b></div>").join("") ||
+    '<div class="c"><span class="k">Заполните даты — расчёты появятся здесь.</span></div>';
+
+  renderWarnings();
+}
+
+function renderWarnings(){
+  const box = document.getElementById("warnBox");
+  const out = [];
+  const s = tripStart(), e = tripEnd(), p = isoToUTC(state.trip.passportUntil);
+  if(!s) out.push({t:"warn", x:"Не задана дата вылета — отсчёт и все сроки задач не считаются."});
+  if(s && !e) out.push({t:"warn", x:"Не задана дата возврата — нельзя проверить 30 безвизовых дней."});
+  if(s && e){
+    const days = diffDays(e, s) + 1;
+    if(days > 30){
+      out.push({t:"bad", x:"Поездка " + days + " " + daysText(days) + " — дольше 30 безвизовых дней. Безвизовый въезд не продлевается: оформить e-VOA (B1) до вылета."});
+    } else {
+      out.push({t:"ok", x:"Поездка " + days + " " + daysText(days) + " — укладывается в 30 безвизовых дней, виза не нужна. Выехать не позже " + fmtISO(utcToISO(visaLastDay())) + "."});
+    }
+  }
+  if(s){
+    const need = passportNeed();
+    if(!p){
+      out.push({t:"warn", x:"Не указана дата окончания паспорта. Для въезда он должен быть действителен минимум до " + fmtISO(utcToISO(need)) + "."});
+    } else if(p < need){
+      out.push({t:"bad", x:"Паспорт истекает " + fmtISO(state.trip.passportUntil) + ", а нужно не раньше " + fmtISO(utcToISO(need)) + ". С таким паспортом могут не пустить — менять до поездки."});
+    } else {
+      out.push({t:"ok", x:"Паспорт действителен до " + fmtISO(state.trip.passportUntil) + " — требование въезда выполнено."});
+    }
+  }
+  const overdue = state.tasks.filter(isOverdue);
+  if(overdue.length){
+    out.push({t:"warn", x:"Просрочено задач: " + overdue.length + ". Срок ближайшей: " + fmtISO(dueFor(overdue[0])) + " — " + overdue[0].title + "."});
+  }
+  const noDue = state.tasks.filter(t => !dueFor(t) && t.status !== "done").length;
+  if(s && noDue) out.push({t:"ok", x:"Без срока: " + noDue + " " + daysText(noDue).replace("день","задача").replace("дня","задачи").replace("дней","задач") + " — это нормально для идей, но перед вылетом стоит разобрать."});
+  box.innerHTML = out.map(w => '<p class="w ' + w.t + '">' + esc(w.x) + "</p>").join("");
+}
+
+function renderStats(){
+  const all = state.tasks;
+  document.getElementById("st-total").textContent = all.length;
+  document.getElementById("st-active").textContent = all.filter(t => t.status === "todo").length;
+  document.getElementById("st-wait").textContent = all.filter(t => t.status === "waiting").length;
+  document.getElementById("st-done").textContent = all.filter(t => t.status === "done").length;
+}
+
+function renderStatusChips(){
+  const counts = {
+    all: state.tasks.length,
+    todo: state.tasks.filter(t => t.status === "todo").length,
+    waiting: state.tasks.filter(t => t.status === "waiting").length,
+    done: state.tasks.filter(t => t.status === "done").length
+  };
+  const opts = [
+    {id:"all", title:"Все"},
+    {id:"todo", title:"Не начато"},
+    {id:"waiting", title:"Ожидают"},
+    {id:"done", title:"Готово"}
+  ];
+  document.getElementById("statusChips").innerHTML = opts.map(o =>
+    '<div class="chip' + (filters.status === o.id ? " on" : "") + '" data-status="' + o.id + '">' +
+    o.title + '<span class="n">' + counts[o.id] + "</span></div>").join("");
+}
+
+function fillSelects(){
+  const ftr = document.getElementById("f-track");
+  ftr.innerHTML = '<option value="">Общие задачи</option>' + state.tracks.map(t =>
+    '<option value="' + t.id + '">' + esc(t.name) + "</option>").join("");
+}
+
+function matches(t){
+  if(filters.status !== "all" && t.status !== filters.status) return false;
+  if(filters.q){
+    const q = filters.q.toLowerCase();
+    const hay = [t.title, t.note].filter(Boolean).join(" ").toLowerCase();
+    if(hay.indexOf(q) < 0) return false;
+  }
+  return true;
+}
+
+function sortTasks(a, b){
+  const da = a.status === "done" ? 1 : 0, db = b.status === "done" ? 1 : 0;
+  if(da !== db) return da - db;
+  const ua = dueFor(a), ub = dueFor(b);
+  if(ua && ub){ if(ua !== ub) return ua < ub ? -1 : 1; }
+  else if(ua) return -1;
+  else if(ub) return 1;
+  return (b.createdAt || "").localeCompare(a.createdAt || "");
+}
+function sortAllTasks(a, b){
+  const order = t => t.track ? (state.tracks.findIndex(x => x.id === t.track) + 1) : 0;
+  const oa = order(a), ob = order(b);
+  if(oa !== ob) return oa - ob;
+  return sortTasks(a, b);
+}
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function linkify(escaped){
+  return escaped.replace(/(https?:\/\/[^\s<]+)/g, u => '<a href="' + u + '" target="_blank" rel="noopener">' + u + "</a>");
+}
+
+function taskCard(t, withTrack){
+  const done = t.status === "done";
+  const due = dueFor(t);
+  const over = isOverdue(t);
+  const meta = [];
+  if(withTrack) meta.push('<span class="badge trk">' + esc(trackName(t.track) || "Общие задачи") + "</span>");
+  if(due){
+    const cls = over ? " over" : (diffDays(isoToUTC(due), todayUTC()) <= 3 && !done ? " soon" : "");
+    meta.push('<span class="badge' + cls + '">' + (over ? "просрочено · " : "до ") + fmtISO(due) +
+      (over ? "" : " · " + relText(due)) + "</span>");
+  } else {
+    meta.push('<span class="badge">срок не задан</span>');
+  }
+  const stOpts = STATUSES.map(s =>
+    '<option value="' + s.id + '"' + (t.status === s.id ? " selected" : "") + ">" + s.title + "</option>").join("");
+  return '<div class="task' + (done ? " done" : "") + (t.status === "waiting" ? " waiting" : "") + '" data-id="' + t.id + '">' +
+    '<div class="cb' + (done ? " on" : "") + '" data-act="toggle" title="Отметить выполнение"><span>' + (done ? "✓" : "") + "</span></div>" +
+    '<div class="body">' +
+      '<div class="title">' + esc(t.title) + "</div>" +
+      '<div class="meta">' + meta.join("") + "</div>" +
+      (t.note ? '<div class="note">' + linkify(esc(t.note)) + "</div>" : "") +
+    "</div>" +
+    '<div class="actions">' +
+      '<select data-act="status" title="Статус">' + stOpts + "</select>" +
+      '<button class="icon" data-act="edit" title="Изменить">✎</button>' +
+      (pendingDelete === t.id
+        ? '<button class="icon del-confirm" data-act="del" title="Нажми ещё раз">удалить?</button>'
+        : '<button class="icon" data-act="del" title="Удалить">✕</button>') +
+    "</div>" +
+  "</div>";
+}
+
+function allGroups(){
+  return [{id:ALL_TAB, name:"Все папки", all:true},
+          {id:"", name:"Общие задачи", general:true}].concat(state.tracks.map(t => ({id:t.id, name:t.name})));
+}
+function currentGroup(){
+  const gs = allGroups();
+  return gs.find(g => g.id === activeTrack) || gs.find(g => g.id === "") || gs[0];
+}
+function groupTasks(g){
+  return g.all ? state.tasks.slice() : state.tasks.filter(t => (t.track || "") === g.id);
+}
+
+function renderTabs(){
+  const html = allGroups().map(g => {
+    const all = groupTasks(g);
+    const done = all.filter(t => t.status === "done").length;
+    return '<div class="tab' + (g.id === activeTrack ? " on" : "") + '" data-tab="' + g.id + '">' +
+      esc(g.name) + '<span class="n">' + done + "/" + all.length + "</span></div>";
+  }).join("");
+  document.getElementById("tabs").innerHTML = html + '<div class="tab add" data-tab-add="1">＋ Папка</div>';
+}
+
+function renderActive(){
+  const box = document.getElementById("groups");
+  const g = currentGroup();
+  const all = groupTasks(g);
+  const vis = all.filter(matches).sort(g.all ? sortAllTasks : sortTasks);
+  const done = all.filter(t => t.status === "done").length;
+  const pct = all.length ? Math.round(done / all.length * 100) : 0;
+  const head = '<div class="grp-tools">' +
+    '<span class="grp-prog">Готово ' + done + " из " + all.length + "</span>" +
+    '<span class="grp-bar"><i style="width:' + pct + '%"></i></span>' +
+    '<span style="flex:1 1 auto"></span>' +
+    '<button class="btn ghost small" data-act="addt">' + (g.general || g.all ? "＋ Задача" : "＋ Задача в папку") + "</button>" +
+    (!g.general && !g.all
+      ? '<button class="icon" data-act="renTr" title="Переименовать папку">✎</button>' +
+        '<button class="icon' + (pendingTrackDelete === g.id ? " del-confirm" : "") + '" data-act="delTr" title="Удалить папку — задачи уйдут в общие">' + (pendingTrackDelete === g.id ? "удалить?" : "✕") + "</button>"
+      : "") +
+    "</div>";
+  const body = '<div class="grp-body">' +
+    (vis.length ? vis.map(t => taskCard(t, !!g.all)).join("") : '<div class="empty">' + (all.length ? "Ничего не подходит под фильтр" : "Здесь пока пусто — нажми ＋ Задача") + "</div>") +
+    "</div>";
+  const ren = (renaming === g.id && !g.general && !g.all)
+    ? '<div class="grp-rename"><input data-ren="1" value="' + esc(g.name) + '" placeholder="Название папки"><button class="btn ghost small" data-act="renSave">Сохранить</button><button class="btn ghost small" data-act="renCancel">Отмена</button></div>'
+    : "";
+  box.innerHTML = '<div class="grp open" data-grp="' + g.id + '">' + head + ren + body + "</div>";
+}
+
+function render(){
+  renderTrip();
+  renderStats();
+  renderStatusChips();
+  renderTabs();
+  renderActive();
+}
+
+/* ---------- actions ---------- */
+
+function toggleTask(id){
+  const t = state.tasks.find(x => x.id === id);
+  if(!t) return;
+  if(t.status === "done"){ t.status = "todo"; t.doneAt = null; }
+  else { t.status = "done"; t.doneAt = nowISO(); }
+  t.updatedAt = nowISO();
+  touch();
+}
+
+function setStatus(id, status){
+  const t = state.tasks.find(x => x.id === id);
+  if(!t || t.status === status) return;
+  t.status = status;
+  t.doneAt = status === "done" ? nowISO() : null;
+  t.updatedAt = nowISO();
+  touch();
+}
+
+function deleteTask(id){
+  if(pendingDelete !== id){
+    pendingDelete = id;
+    renderActive();
+    setTimeout(() => { if(pendingDelete === id){ pendingDelete = null; renderActive(); } }, 4000);
+    return;
+  }
+  pendingDelete = null;
+  state.tasks = state.tasks.filter(x => x.id !== id);
+  touch();
+}
+
+function deleteTrack(id){
+  if(pendingTrackDelete !== id){
+    pendingTrackDelete = id;
+    renderActive();
+    setTimeout(() => { if(pendingTrackDelete === id){ pendingTrackDelete = null; renderActive(); } }, 4000);
+    return;
+  }
+  pendingTrackDelete = null;
+  state.tasks.forEach(t => { if(t.track === id) t.track = ""; });
+  state.tracks = state.tracks.filter(t => t.id !== id);
+  if(activeTrack === id) activeTrack = "";
+  fillSelects();
+  touch();
+}
+
+function addTrack(){
+  const inp = document.getElementById("newTrack");
+  const name = inp.value.trim();
+  if(!name){ inp.focus(); return; }
+  let found = state.tracks.find(t => t.name.toLowerCase() === name.toLowerCase());
+  if(!found){
+    found = {id: uid("trk"), name: name, createdAt: nowISO()};
+    state.tracks.push(found);
+  }
+  inp.value = "";
+  document.getElementById("trackForm").style.display = "none";
+  activeTrack = found.id;
+  fillSelects();
+  touch();
+}
+
+function openForm(task, presetTrack){
+  const f = document.getElementById("form");
+  f.classList.add("open");
+  editingId = task ? task.id : null;
+  document.getElementById("f-title").value = task ? task.title : "";
+  const ftr = document.getElementById("f-track");
+  let folder = task ? (task.track || "") : (presetTrack != null ? presetTrack : activeTrack);
+  if(folder === ALL_TAB || !Array.prototype.some.call(ftr.options, o => o.value === folder)) folder = "";
+  ftr.value = folder;
+  document.getElementById("f-due").value = task ? dueFor(task) : "";
+  document.getElementById("f-note").value = task ? (task.note || "") : "";
+  document.getElementById("formHint").textContent = task ? "Правка задачи" : "Новая задача";
+  document.getElementById("f-title").focus();
+}
+
+function closeForm(){
+  document.getElementById("form").classList.remove("open");
+  editingId = null;
+}
+
+function saveForm(){
+  const title = document.getElementById("f-title").value.trim();
+  if(!title){ document.getElementById("f-title").focus(); return; }
+  const dueVal = document.getElementById("f-due").value;
+  const data = {
+    title: title,
+    track: document.getElementById("f-track").value,
+    note: document.getElementById("f-note").value.trim()
+  };
+  if(editingId){
+    const t = state.tasks.find(x => x.id === editingId);
+    if(!t) return;
+    const prevDue = dueFor(t);
+    Object.assign(t, data, {updatedAt: nowISO()});
+    /* авторасчёт сохраняется, если дату не меняли */
+    if(t.auto && dueVal === prevDue) { /* оставить auto */ }
+    else { t.auto = null; t.due = isoToUTC(dueVal) ? dueVal : ""; }
+  } else {
+    const t = Object.assign({
+      id: uid("task"), status: "todo", auto: null,
+      due: isoToUTC(dueVal) ? dueVal : "",
+      createdAt: nowISO(), updatedAt: nowISO()
+    }, data);
+    state.tasks.unshift(t);
+  }
+  closeForm();
+  touch();
+}
+
+/* ---------- sync ---------- */
+
+function getToken(){ try { return localStorage.getItem(TOKEN_KEY) || ""; } catch(e){ return ""; } }
+function getGistId(){ try { return localStorage.getItem(GIST_KEY) || ""; } catch(e){ return ""; } }
+
+function setSyncStatus(text, cls){
+  const el = document.getElementById("syncStatus");
+  el.textContent = text;
+  el.className = "sync" + (cls ? " " + cls : "");
+}
+
+function schedulePush(){
+  if(!getToken()) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { pushGist(true); }, 1800);
+}
+
+async function gh(path, opts){
+  const token = getToken();
+  const res = await fetch("https://api.github.com" + path, Object.assign({
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    }
+  }, opts || {}));
+  if(!res.ok){
+    const txt = await res.text();
+    throw new Error(res.status + " " + txt.slice(0, 120));
+  }
+  return res.json();
+}
+
+async function pushGist(silent){
+  if(!getToken()){ if(!silent) setSyncStatus("Нет токена — сохрани доступ выше.", "err"); return; }
+  try {
+    if(!silent) setSyncStatus("Выгружаю…");
+    let gistId = getGistId();
+    const content = JSON.stringify(state, null, 1);
+    if(gistId){
+      await gh("/gists/" + gistId, {method: "PATCH", body: JSON.stringify({
+        files: {[FILE_NAME]: {content: content}}
+      })});
+    } else {
+      const created = await gh("/gists", {method: "POST", body: JSON.stringify({
+        description: "Индонезия — задачи поездки (состояние страницы)",
+        public: false,
+        files: {[FILE_NAME]: {content: content}}
+      })});
+      gistId = created.id;
+      localStorage.setItem(GIST_KEY, gistId);
+      document.getElementById("ghGist").value = gistId;
+    }
+    setSyncStatus("Сохранено в облако · " + new Date().toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"}), "ok");
+  } catch(e){
+    setSyncStatus("Ошибка выгрузки: " + e.message, "err");
+  }
+}
+
+async function pullGist(force){
+  if(!getToken()){ setSyncStatus("Нет токена — сохрани доступ выше.", "err"); return; }
+  const gistId = getGistId();
+  if(!gistId){ setSyncStatus("Гиста ещё нет — сохрани любую задачу, он создастся сам.", "err"); return; }
+  try {
+    setSyncStatus("Читаю облако…");
+    const g = await gh("/gists/" + gistId);
+    const file = g.files && g.files[FILE_NAME];
+    if(!file){ setSyncStatus("В гисте нет файла " + FILE_NAME, "err"); return; }
+    let text = file.content;
+    if(file.truncated && file.raw_url) text = await (await fetch(file.raw_url)).text();
+    const remote = JSON.parse(text);
+    if(!remote || !Array.isArray(remote.tasks)) throw new Error("неверный формат");
+    if(!force && state.updatedAt && remote.updatedAt && remote.updatedAt < state.updatedAt){
+      setSyncStatus("В облаке версия старее локальной — не перезаписываю.", "err");
+      return;
+    }
+    state = migrate(remote);
+    persistLocal();
+    fillSelects();
+    render();
+    setSyncStatus("Загружено из облака · задач " + state.tasks.length, "ok");
+  } catch(e){
+    setSyncStatus("Ошибка чтения: " + e.message, "err");
+  }
+}
+
+function saveAccess(){
+  const tok = document.getElementById("ghToken").value.trim();
+  const gid = document.getElementById("ghGist").value.trim();
+  if(tok) localStorage.setItem(TOKEN_KEY, tok);
+  if(gid) localStorage.setItem(GIST_KEY, gid);
+  document.getElementById("ghToken").value = "";
+  setSyncStatus(getToken() ? "Доступ сохранён." + (getGistId() ? " Гист: " + getGistId() : " Гист создастся при первом сохранении.") : "Токен не задан.", getToken() ? "ok" : "err");
+}
+
+function exportJson(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "indonesia-trip-" + utcToISO(todayUTC()) + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function importJson(file){
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if(!d || !Array.isArray(d.tasks)) throw new Error("нет массива tasks");
+      state = migrate(d);
+      touch();
+      fillSelects();
+      setSyncStatus("Импортировано задач: " + state.tasks.length, "ok");
+    } catch(e){ setSyncStatus("Импорт не удался: " + e.message, "err"); }
+  };
+  r.readAsText(file);
+}
+
+/* ---------- theme ---------- */
+
+function currentTheme(){ return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  const meta = document.querySelector("meta[name=theme-color]");
+  if(meta) meta.setAttribute("content", t === "light" ? "#f4f5f7" : "#0d0d10");
+  const b = document.getElementById("themeBtn");
+  if(b){
+    b.textContent = t === "light" ? "🌙" : "☀️";
+    b.title = t === "light" ? "Тёмная тема" : "Светлая тема";
+  }
+  try{ localStorage.setItem(THEME_KEY, t); }catch(e){}
+}
+function toggleTheme(){ applyTheme(currentTheme() === "light" ? "dark" : "light"); }
+
+/* ---------- init ---------- */
+
+function bindDate(id, field){
+  document.getElementById(id).addEventListener("change", e => {
+    const v = e.target.value;
+    state.trip[field] = isoToUTC(v) ? v : "";
+    state.updatedAt = nowISO();
+    persistLocal();
+    render();
+    schedulePush();
+  });
+}
+
+function init(){
+  applyTheme(currentTheme());
+  load();
+  fillSelects();
+  render();
+
+  document.getElementById("ghGist").value = getGistId();
+  if(getToken()){
+    setSyncStatus("Доступ сохранён в этом браузере. Загружаю облако…");
+    pullGist(false);
+  }
+
+  document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+  bindDate("d-start", "start");
+  bindDate("d-end", "end");
+  bindDate("d-passport", "passportUntil");
+
+  document.getElementById("tabs").addEventListener("click", e => {
+    if(e.target.closest("[data-tab-add]")){
+      const tf = document.getElementById("trackForm");
+      const show = tf.style.display === "none";
+      tf.style.display = show ? "flex" : "none";
+      if(show) document.getElementById("newTrack").focus();
+      return;
+    }
+    const tab = e.target.closest("[data-tab]");
+    if(!tab) return;
+    activeTrack = tab.dataset.tab;
+    render();
+  });
+
+  document.getElementById("statusChips").addEventListener("click", e => {
+    const chip = e.target.closest("[data-status]");
+    if(!chip) return;
+    filters.status = chip.dataset.status;
+    render();
+  });
+
+  document.getElementById("search").addEventListener("input", e => {
+    filters.q = e.target.value.trim();
+    renderActive();
+  });
+
+  document.getElementById("addToggle").addEventListener("click", () => {
+    const f = document.getElementById("form");
+    if(f.classList.contains("open") && !editingId) closeForm();
+    else openForm(null, null);
+  });
+
+  document.getElementById("saveTrack").addEventListener("click", addTrack);
+  document.getElementById("newTrack").addEventListener("keydown", e => {
+    if(e.key === "Enter"){ e.preventDefault(); addTrack(); }
+    if(e.key === "Escape"){ document.getElementById("trackForm").style.display = "none"; }
+  });
+
+  document.getElementById("saveTask").addEventListener("click", saveForm);
+  document.getElementById("cancelTask").addEventListener("click", closeForm);
+  document.getElementById("f-title").addEventListener("keydown", e => {
+    if(e.key === "Enter"){ e.preventDefault(); saveForm(); }
+    if(e.key === "Escape") closeForm();
+  });
+
+  document.getElementById("groups").addEventListener("click", e => {
+    const btn = e.target.closest("[data-act]");
+    if(!btn) return;
+    const grp = e.target.closest(".grp");
+    const gid = grp ? grp.dataset.grp : "";
+    const act = btn.dataset.act;
+    const card = e.target.closest(".task");
+
+    if(act === "addt"){ openForm(null, gid); return; }
+    if(act === "renTr"){ renaming = gid; renderActive(); const r = document.querySelector("[data-ren]"); if(r){ r.focus(); r.select(); } return; }
+    if(act === "renCancel"){ renaming = null; renderActive(); return; }
+    if(act === "renSave"){
+      const inp = document.querySelector("[data-ren]");
+      const name = inp ? inp.value.trim() : "";
+      const tr = state.tracks.find(x => x.id === gid);
+      if(tr && name) tr.name = name;
+      renaming = null;
+      fillSelects();
+      touch();
+      return;
+    }
+    if(act === "delTr"){ deleteTrack(gid); return; }
+    if(!card) return;
+    const id = card.dataset.id;
+    if(act === "toggle") toggleTask(id);
+    else if(act === "edit") openForm(state.tasks.find(x => x.id === id), null);
+    else if(act === "del") deleteTask(id);
+  });
+
+  document.getElementById("groups").addEventListener("change", e => {
+    const card = e.target.closest(".task");
+    if(!card) return;
+    if(e.target.matches('[data-act="status"]')){ setStatus(card.dataset.id, e.target.value); }
+  });
+
+  document.getElementById("groups").addEventListener("keydown", e => {
+    const inp = e.target.closest("[data-ren]");
+    if(!inp) return;
+    if(e.key === "Enter"){
+      e.preventDefault();
+      const btn = document.querySelector('[data-act="renSave"]');
+      if(btn) btn.click();
+    }
+    if(e.key === "Escape"){ renaming = null; renderActive(); }
+  });
+
+  document.getElementById("syncSave").addEventListener("click", saveAccess);
+  document.getElementById("syncPull").addEventListener("click", () => pullGist(true));
+  document.getElementById("syncPush").addEventListener("click", () => pushGist(false));
+  document.getElementById("exportBtn").addEventListener("click", exportJson);
+  document.getElementById("importFile").addEventListener("change", e => {
+    if(e.target.files && e.target.files[0]) importJson(e.target.files[0]);
+    e.target.value = "";
+  });
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
