@@ -367,6 +367,10 @@ function seedState(){
     mk("Учесть сезон дождей", health, "start-16", "Декабрь — январь в Индонезии сезон дождей: короткие сильные ливни почти каждый день. Дождевик, быстросохнущая одежда, водонепроницаемый чехол."),
 
     mk("Собрать рюкзак по списку", gear, "start-7", "Одежда на жару + одна тёплая вещь (ночью на вулканах холодно), купальник, полотенце, санскрин SPF50 риф-сейф."),
+    mk("Защита на ногу", gear, "start-7", "Наколенник, бандаж или фиксатор — уточнить, что именно нужно, и купить до вылета."),
+    mk("Термокружка", gear, "start-7", "Для перелётов и вулканов: горячее питьё и меньше пластика."),
+    mk("Ручка", gear, "start-7", "Для карты прибытия и бумажных форм, если попросят заполнить на месте."),
+    mk("Книга", gear, "start-7", "В дорогу и на перелёты — бумажная или в читалке."),
     mk("Адаптер и зарядки", gear, "start-7", "Розетки типа C/F, 230 В. Из Беларуси нужен переходник; взять один тройник на всех."),
     mk("Обувь для треккинга", gear, "start-10", "Если планируются Бромо или Иджен — закрытая обувь и куртка: до рассвета там около 5–10 °C."),
 
@@ -384,7 +388,8 @@ function seedState(){
     app: "id-trip", version: 1, updatedAt: nowISO(),
     trip: {start: "2026-12-21", end: "2027-01-15", passportUntil: ""},
     tracks: trk,
-    tasks: tasks
+    tasks: tasks,
+    packingV2: true
   };
 }
 
@@ -433,7 +438,37 @@ function migrate(d){
     };
   });
   out.updatedAt = d.updatedAt || nowISO();
+  out.packingV2 = d.packingV2 === true;
   return out;
+}
+
+/* ---------- добор списка вещей (одноразово, для уже сохранённых состояний) ---------- */
+
+const PACKING_V2 = [
+  {title: "Защита на ногу", note: "Наколенник, бандаж или фиксатор — уточнить, что именно нужно, и купить до вылета."},
+  {title: "Термокружка", note: "Для перелётов и вулканов: горячее питьё и меньше пластика."},
+  {title: "Ручка", note: "Для карты прибытия и бумажных форм, если попросят заполнить на месте."},
+  {title: "Книга", note: "В дорогу и на перелёты — бумажная или в читалке."}
+];
+
+function packingTopUp(){
+  if(state.packingV2) return false;
+  let tr = state.tracks.find(x => String(x.name).trim().toLowerCase() === "вещи");
+  if(!tr){ tr = {id: uid("trk"), name: "Вещи", createdAt: nowISO()}; state.tracks.push(tr); }
+  PACKING_V2.forEach(item => {
+    const there = state.tasks.some(t => String(t.title).trim().toLowerCase() === item.title.toLowerCase());
+    if(there) return;
+    const t = nowISO();
+    state.tasks.push({
+      id: uid("task"), title: item.title, track: tr.id, status: "todo",
+      due: "", auto: "start-7", note: item.note,
+      createdAt: t, updatedAt: t, doneAt: null
+    });
+  });
+  state.packingV2 = true;
+  state.updatedAt = nowISO();
+  persistLocal();
+  return true;
 }
 
 function load(){
@@ -908,7 +943,7 @@ async function pullGist(force){
       return;
     }
     state = migrate(remote);
-    persistLocal();
+    if(packingTopUp()) schedulePush();
     fillSelects();
     render();
     setSyncStatus("Загружено из облака · задач " + state.tasks.length, "ok");
@@ -982,6 +1017,7 @@ function bindDate(id, field){
 function init(){
   applyTheme(currentTheme());
   load();
+  if(packingTopUp()) schedulePush();
   fillSelects();
   render();
 
