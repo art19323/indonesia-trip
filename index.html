@@ -363,6 +363,7 @@ function seedState(){
     mk("Наличные рупии и обмен", money, "start-3", "В аэропорту курс хуже. Банкоматы BCA/Mandiri выдают IDR; в кафе и на рынках часто только наличные."),
     mk("Интернет: eSIM или местная SIM", money, "start-7", "eSIM проще купить до вылета. Местная Telkomsel требует регистрации IMEI телефона — бесплатно в официальном салоне при покупке SIM."),
     mk("Установить приложения", money, "start-5", "Grab/Gojek (такси и доставка), офлайн-карты Google Maps, Google Translate (индонезийский), калькулятор курса."),
+    mk("Уточнить, нужны ли рубли на обратный билет", money, null, "Выяснить, проходит ли оплата обратного билета в российских рублях и нужна ли российская карта или счёт. Как только понятно, чем платить, — купить сразу, не откладывая: обратный билет нужен для безвизового въезда."),
 
     mk("Медицинская страховка", health, "start-21", "Покрытие должно включать Индонезию. Проверить, входят ли серфинг, байк и треккинг — иногда это отдельная опция."),
     mk("Уточнить прививки у врача", health, "start-21", "Обязательных для Индонезии нет. Обычно советуют гепатит A и брюшной тиф. Это не консультация — спросить врача заранее, часть вакцин ставится курсом."),
@@ -393,13 +394,14 @@ function seedState(){
     tracks: trk,
     tasks: tasks,
     packingV2: true,
-    packingV3: true
+    packingV3: true,
+    tripV1: true
   };
 }
 
 function defaultState(){
   return {app:"id-trip", version:1, updatedAt:nowISO(),
-    trip:{start:"", end:"", passportUntil:""}, tracks:[], tasks:[]};
+    trip:{start:"", end:"", passportUntil:""}, tracks:[], tasks:[], tripV1:false};
 }
 
 function normalizeAuto(v){
@@ -444,6 +446,7 @@ function migrate(d){
   out.updatedAt = d.updatedAt || nowISO();
   out.packingV2 = d.packingV2 === true;
   out.packingV3 = d.packingV3 === true;
+  out.tripV1 = d.tripV1 === true;
   return out;
 }
 
@@ -491,6 +494,33 @@ function packingRename(){
   state.updatedAt = nowISO();
   persistLocal();
   return changed;
+}
+
+/* ---------- добор задач поездки (одноразово, для уже сохранённых состояний) ---------- */
+
+const TRIP_V1 = [
+  {title: "Уточнить, нужны ли рубли на обратный билет", track: "Деньги и связь", auto: null,
+   note: "Выяснить, проходит ли оплата обратного билета в российских рублях и нужна ли российская карта или счёт. Как только понятно, чем платить, — купить сразу, не откладывая: обратный билет нужен для безвизового въезда."}
+];
+
+function tripTopUp(){
+  if(state.tripV1) return false;
+  TRIP_V1.forEach(item => {
+    const there = state.tasks.some(t => String(t.title).trim().toLowerCase() === item.title.toLowerCase());
+    if(there) return;
+    let tr = state.tracks.find(x => String(x.name).trim().toLowerCase() === item.track.toLowerCase());
+    if(!tr){ tr = {id: uid("trk"), name: item.track, createdAt: nowISO()}; state.tracks.push(tr); }
+    const t = nowISO();
+    state.tasks.push({
+      id: uid("task"), title: item.title, track: tr.id, status: "todo",
+      due: "", auto: item.auto, note: item.note,
+      createdAt: t, updatedAt: t, doneAt: null
+    });
+  });
+  state.tripV1 = true;
+  state.updatedAt = nowISO();
+  persistLocal();
+  return true;
 }
 
 function load(){
@@ -972,6 +1002,7 @@ async function pullGist(force){
     state = migrate(remote);
     let changed = packingTopUp();
     if(packingRename()) changed = true;
+    if(tripTopUp()) changed = true;
     if(changed) schedulePush();
     fillSelects();
     render();
@@ -1048,6 +1079,7 @@ function init(){
   load();
   let pChanged = packingTopUp();
   if(packingRename()) pChanged = true;
+  if(tripTopUp()) pChanged = true;
   if(pChanged) schedulePush();
   fillSelects();
   render();
