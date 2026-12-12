@@ -272,6 +272,9 @@ let pendingDelete = null;
 let pendingTrackDelete = null;
 let renaming = null;
 let saveTimer = null;
+let dirty = false;      // есть локальные правки, ещё не выгруженные в гист
+let pulling = false;
+let lastPull = 0;
 
 /* ---------- dates (UTC, календарные дни) ---------- */
 
@@ -935,9 +938,10 @@ function setSyncStatus(text, cls){
 }
 
 function schedulePush(){
+  dirty = true;
   if(!getToken()) return;
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => { pushGist(true); }, 1800);
+  saveTimer = setTimeout(() => { saveTimer = null; pushGist(true); }, 1800);
 }
 
 async function gh(path, opts){
@@ -976,6 +980,7 @@ async function pushGist(silent){
       localStorage.setItem(GIST_KEY, gistId);
       document.getElementById("ghGist").value = gistId;
     }
+    dirty = false;
     setSyncStatus("Сохранено в облако · " + new Date().toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"}), "ok");
   } catch(e){
     setSyncStatus("Ошибка выгрузки: " + e.message, "err");
@@ -1009,6 +1014,39 @@ async function pullGist(force){
     setSyncStatus("Загружено из облака · задач " + state.tasks.length, "ok");
   } catch(e){
     setSyncStatus("Ошибка чтения: " + e.message, "err");
+  }
+}
+
+/* тихое подтягивание правок, сделанных на другом устройстве */
+async function silentPull(){
+  if(!getToken() || !getGistId()) return;
+  if(pulling || dirty || saveTimer) return;
+  const ae = document.activeElement;
+  if(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
+  pulling = true;
+  lastPull = Date.now();
+  try {
+    const g = await gh("/gists/" + getGistId());
+    const file = g.files && g.files[FILE_NAME];
+    if(!file) return;
+    let text = file.content;
+    if(file.truncated && file.raw_url) text = await (await fetch(file.raw_url)).text();
+    const remote = JSON.parse(text);
+    if(!remote || !Array.isArray(remote.tasks) || !remote.updatedAt) return;
+    if(!state.updatedAt || remote.updatedAt <= state.updatedAt) return;
+    state = migrate(remote);
+    let changed = packingTopUp();
+    if(packingRename()) changed = true;
+    if(tripTopUp()) changed = true;
+    fillSelects();
+    render();
+    setSyncStatus("Обновлено из облака · задач " + state.tasks.length + " · " +
+      new Date().toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"}), "ok");
+    if(changed) schedulePush();
+  } catch(e){
+    /* тихо: следующее переключение окна попробует снова */
+  } finally {
+    pulling = false;
   }
 }
 
@@ -1089,6 +1127,13 @@ function init(){
     setSyncStatus("Доступ сохранён в этом браузере. Загружаю облако…");
     pullGist(false);
   }
+
+  /* авто-синхронизация: подхватывать правки с других устройств без нажатий */
+  const autoPull = () => { if(Date.now() - lastPull > 5000) silentPull(); };
+  window.addEventListener("focus", autoPull);
+  window.addEventListener("online", autoPull);
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) autoPull(); });
+  setInterval(silentPull, 120000);
 
   document.getElementById("themeBtn").addEventListener("click", toggleTheme);
   bindDate("d-start", "start");
