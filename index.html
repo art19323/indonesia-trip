@@ -227,10 +227,10 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:22px;line-he
 
   <details class="panel">
     <summary>Синхронизация с телефоном</summary>
-    <div class="lbl">Приватный гист GitHub</div>
+    <div class="lbl">Облако: приватный гист GitHub (чтение — без токена)</div>
     <div class="grid2">
       <input id="ghToken" type="password" placeholder="Токен GitHub (repo + gist)" autocomplete="off">
-      <input id="ghGist" placeholder="ID гиста (можно оставить пустым)" autocomplete="off">
+      <input id="ghGist" placeholder="ID гиста (можно оставить пустым)" autocomplete="off" value="5fdf954d195cb3f08642223ba65af5ae">
     </div>
     <div class="row" style="margin-top:10px">
       <button class="btn ghost small" id="syncSave">Сохранить доступ</button>
@@ -242,7 +242,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:22px;line-he
       <button class="btn ghost small" id="exportBtn">Экспорт JSON</button>
       <label class="btn ghost small" style="display:inline-block">Импорт JSON<input id="importFile" type="file" accept="application/json" style="display:none"></label>
     </div>
-    <p class="hint">Токен хранится только в этом браузере и в экспорт не попадает. Без облака задачи видны на одном устройстве.</p>
+    <p class="hint">Читать облако можно с любого устройства без токена. Токен нужен только чтобы записывать — он спрашивается один раз при первом сохранении и хранится в этом браузере, в экспорт не попадает.</p>
   </details>
 
   <footer>Данные хранятся в localStorage этого браузера · тёмная/светлая тема · работает офлайн<br>Страница-трекер для поездки 21 декабря — середина января</footer>
@@ -262,6 +262,7 @@ const ALL_TAB = "*";
 const TOKEN_KEY = "id_trip_gh_token";
 const GIST_KEY = "id_trip_gist_id";
 const THEME_KEY = "id_trip_theme";
+const SYNCED_KEY = "id_trip_synced_at";
 const FILE_NAME = "indonesia-trip-state.json";
 
 let state = null;
@@ -927,9 +928,24 @@ function saveForm(){
 }
 
 /* ---------- sync ---------- */
+/* Чтение — без токена, по прямой ссылке на файл гиста: открывается на любом устройстве.
+   Запись — по токену (спросим один раз на устройстве при первом сохранении). */
+
+const GH_USER = "art19323";
+const GIST_ID_DEFAULT = "5fdf954d195cb3f08642223ba65af5ae";
 
 function getToken(){ try { return localStorage.getItem(TOKEN_KEY) || ""; } catch(e){ return ""; } }
-function getGistId(){ try { return localStorage.getItem(GIST_KEY) || ""; } catch(e){ return ""; } }
+function getGistId(){ try { return localStorage.getItem(GIST_KEY) || GIST_ID_DEFAULT; } catch(e){ return GIST_ID_DEFAULT; } }
+function getSyncedAt(){ try { return localStorage.getItem(SYNCED_KEY) || ""; } catch(e){ return ""; } }
+function setSyncedAt(v){ try { localStorage.setItem(SYNCED_KEY, v || ""); } catch(e){} }
+
+function askToken(){
+  let t = getToken();
+  if(t) return t;
+  t = String(prompt("GitHub-токен для записи в облако (scopes: gist + repo). Нужен один раз на этом устройстве:") || "").trim();
+  if(t){ try { localStorage.setItem(TOKEN_KEY, t); } catch(e){} }
+  return t;
+}
 
 function setSyncStatus(text, cls){
   const el = document.getElementById("syncStatus");
@@ -938,8 +954,12 @@ function setSyncStatus(text, cls){
 }
 
 function schedulePush(){
+  if(!getToken()){
+    dirty = false;
+    setSyncStatus("Сохранено в этом браузере · для облака нажми «Выгрузить в облако».", "err");
+    return;
+  }
   dirty = true;
-  if(!getToken()) return;
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => { saveTimer = null; pushGist(true); }, 1800);
 }
@@ -960,119 +980,89 @@ async function gh(path, opts){
   return res.json();
 }
 
-async function findGist(){
-  try {
-    const list = await gh("/gists?per_page=100");
-    if(!Array.isArray(list)) return "";
-    let id = "", upd = "";
-    for(const g of list){
-      if(!g.files || !g.files[FILE_NAME]) continue;
-      const u = g.updated_at || "";
-      if(!id || u > upd){ id = g.id; upd = u; }
-    }
-    return id;
-  } catch(e){ return ""; }
+function rawUrl(){
+  return "https://gist.githubusercontent.com/" + GH_USER + "/" + getGistId() + "/raw/" + FILE_NAME + "?t=" + Date.now();
+}
+
+async function fetchRemote(){
+  const res = await fetch(rawUrl(), {cache: "no-store"});
+  if(!res.ok) throw new Error("HTTP " + res.status);
+  const remote = JSON.parse(await res.text());
+  if(!remote || !Array.isArray(remote.tasks)) throw new Error("неверный формат");
+  return remote;
+}
+
+function adoptRemote(remote){
+  state = migrate(remote);
+  persistLocal();
+  setSyncedAt(remote.updatedAt || "");
+  let changed = packingTopUp();
+  if(packingRename()) changed = true;
+  if(tripTopUp()) changed = true;
+  fillSelects();
+  render();
+  return changed;
 }
 
 async function pushGist(silent){
-  if(!getToken()){ if(!silent) setSyncStatus("Нет токена — сохрани доступ выше.", "err"); return; }
+  const token = silent ? getToken() : askToken();
+  if(!token){ if(!silent) setSyncStatus("Без токена записать в облако нельзя.", "err"); return; }
   try {
     if(!silent) setSyncStatus("Выгружаю…");
-    let gistId = getGistId();
-    if(!gistId){
-      gistId = await findGist();
-      if(gistId){
-        localStorage.setItem(GIST_KEY, gistId);
-        document.getElementById("ghGist").value = gistId;
-      }
-    }
     const content = JSON.stringify(state, null, 1);
-    if(gistId){
-      await gh("/gists/" + gistId, {method: "PATCH", body: JSON.stringify({
-        files: {[FILE_NAME]: {content: content}}
-      })});
-    } else {
-      const created = await gh("/gists", {method: "POST", body: JSON.stringify({
-        description: "Индонезия — задачи поездки (состояние страницы)",
-        public: false,
-        files: {[FILE_NAME]: {content: content}}
-      })});
-      gistId = created.id;
-      localStorage.setItem(GIST_KEY, gistId);
-      document.getElementById("ghGist").value = gistId;
-    }
+    await gh("/gists/" + getGistId(), {method: "PATCH", body: JSON.stringify({
+      files: {[FILE_NAME]: {content: content}}
+    })});
     dirty = false;
-    setSyncStatus("Сохранено в облако · " + new Date().toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"}), "ok");
+    setSyncedAt(state.updatedAt);
+    setSyncStatus("Выгружено в облако · " + new Date().toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"}), "ok");
   } catch(e){
     setSyncStatus("Ошибка выгрузки: " + e.message, "err");
   }
 }
 
 async function pullGist(force){
-  if(!getToken()){ setSyncStatus("Нет токена — сохрани доступ выше.", "err"); return; }
-  let gistId = getGistId();
-  if(!gistId){
-    gistId = await findGist();
-    if(gistId){
-      localStorage.setItem(GIST_KEY, gistId);
-      document.getElementById("ghGist").value = gistId;
-    } else {
-      setSyncStatus("Общего гиста ещё нет — отметь любую задачу, он создастся сам.", "err");
-      return;
-    }
-  }
+  if(pulling) return;
+  pulling = true;
   try {
     setSyncStatus("Читаю облако…");
-    const g = await gh("/gists/" + gistId);
-    const file = g.files && g.files[FILE_NAME];
-    if(!file){ setSyncStatus("В гисте нет файла " + FILE_NAME, "err"); return; }
-    let text = file.content;
-    if(file.truncated && file.raw_url) text = await (await fetch(file.raw_url)).text();
-    const remote = JSON.parse(text);
-    if(!remote || !Array.isArray(remote.tasks)) throw new Error("неверный формат");
-    if(!force && state.updatedAt && remote.updatedAt && remote.updatedAt < state.updatedAt){
-      setSyncStatus("В облаке версия старее локальной — не перезаписываю.", "err");
-      return;
+    const remote = await fetchRemote();
+    const synced = getSyncedAt();
+    if(!force){
+      if(synced && remote.updatedAt && remote.updatedAt <= synced){
+        setSyncStatus("Облако без изменений · задач " + state.tasks.length, "ok");
+        return;
+      }
+      if(dirty && state.updatedAt && remote.updatedAt && remote.updatedAt <= state.updatedAt){
+        setSyncStatus("В облаке версия старее локальной — нажми «Выгрузить в облако».", "err");
+        return;
+      }
     }
-    state = migrate(remote);
-    let changed = packingTopUp();
-    if(packingRename()) changed = true;
-    if(tripTopUp()) changed = true;
+    const changed = adoptRemote(remote);
     if(changed) schedulePush();
-    fillSelects();
-    render();
     setSyncStatus("Загружено из облака · задач " + state.tasks.length, "ok");
   } catch(e){
     setSyncStatus("Ошибка чтения: " + e.message, "err");
+  } finally {
+    pulling = false;
   }
 }
 
 /* тихое подтягивание правок, сделанных на другом устройстве */
 async function silentPull(){
-  if(!getToken() || !getGistId()) return;
   if(pulling || dirty || saveTimer) return;
   const ae = document.activeElement;
   if(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
   pulling = true;
   lastPull = Date.now();
   try {
-    const g = await gh("/gists/" + getGistId());
-    const file = g.files && g.files[FILE_NAME];
-    if(!file) return;
-    let text = file.content;
-    if(file.truncated && file.raw_url) text = await (await fetch(file.raw_url)).text();
-    const remote = JSON.parse(text);
-    if(!remote || !Array.isArray(remote.tasks) || !remote.updatedAt) return;
-    if(!state.updatedAt || remote.updatedAt <= state.updatedAt) return;
-    state = migrate(remote);
-    let changed = packingTopUp();
-    if(packingRename()) changed = true;
-    if(tripTopUp()) changed = true;
-    fillSelects();
-    render();
+    const remote = await fetchRemote();
+    const synced = getSyncedAt();
+    if(synced && remote.updatedAt && remote.updatedAt <= synced) return;
+    if(!synced && state.updatedAt && remote.updatedAt && remote.updatedAt <= state.updatedAt) return;
+    adoptRemote(remote);
     setSyncStatus("Обновлено из облака · задач " + state.tasks.length + " · " +
       new Date().toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"}), "ok");
-    if(changed) schedulePush();
   } catch(e){
     /* тихо: следующее переключение окна попробует снова */
   } finally {
@@ -1086,7 +1076,8 @@ function saveAccess(){
   if(tok) localStorage.setItem(TOKEN_KEY, tok);
   if(gid) localStorage.setItem(GIST_KEY, gid);
   document.getElementById("ghToken").value = "";
-  setSyncStatus(getToken() ? "Доступ сохранён." + (getGistId() ? " Гист: " + getGistId() : " Гист создастся при первом сохранении.") : "Токен не задан.", getToken() ? "ok" : "err");
+  setSyncStatus(getToken() ? "Доступ сохранён. Ищу облако…" : "Токен не задан.", getToken() ? "ok" : "err");
+  if(getToken()) pullGist(false);
 }
 
 function exportJson(){
@@ -1145,18 +1136,20 @@ function bindDate(id, field){
 function init(){
   applyTheme(currentTheme());
   load();
-  let pChanged = packingTopUp();
-  if(packingRename()) pChanged = true;
-  if(tripTopUp()) pChanged = true;
-  if(pChanged) schedulePush();
   fillSelects();
   render();
 
   document.getElementById("ghGist").value = getGistId();
-  if(getToken()){
-    setSyncStatus("Доступ сохранён в этом браузере. Загружаю облако…");
-    pullGist(false);
-  }
+  (async () => {
+    setSyncStatus("Загружаю облако…");
+    try { await pullGist(false); } catch(e){}
+    let pChanged = packingTopUp();
+    if(packingRename()) pChanged = true;
+    if(tripTopUp()) pChanged = true;
+    if(pChanged) schedulePush();
+    fillSelects();
+    render();
+  })();
 
   /* авто-синхронизация: подхватывать правки с других устройств без нажатий */
   const autoPull = () => { if(Date.now() - lastPull > 5000) silentPull(); };
