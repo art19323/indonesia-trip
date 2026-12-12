@@ -960,11 +960,32 @@ async function gh(path, opts){
   return res.json();
 }
 
+async function findGist(){
+  try {
+    const list = await gh("/gists?per_page=100");
+    if(!Array.isArray(list)) return "";
+    let id = "", upd = "";
+    for(const g of list){
+      if(!g.files || !g.files[FILE_NAME]) continue;
+      const u = g.updated_at || "";
+      if(!id || u > upd){ id = g.id; upd = u; }
+    }
+    return id;
+  } catch(e){ return ""; }
+}
+
 async function pushGist(silent){
   if(!getToken()){ if(!silent) setSyncStatus("Нет токена — сохрани доступ выше.", "err"); return; }
   try {
     if(!silent) setSyncStatus("Выгружаю…");
     let gistId = getGistId();
+    if(!gistId){
+      gistId = await findGist();
+      if(gistId){
+        localStorage.setItem(GIST_KEY, gistId);
+        document.getElementById("ghGist").value = gistId;
+      }
+    }
     const content = JSON.stringify(state, null, 1);
     if(gistId){
       await gh("/gists/" + gistId, {method: "PATCH", body: JSON.stringify({
@@ -989,8 +1010,17 @@ async function pushGist(silent){
 
 async function pullGist(force){
   if(!getToken()){ setSyncStatus("Нет токена — сохрани доступ выше.", "err"); return; }
-  const gistId = getGistId();
-  if(!gistId){ setSyncStatus("Гиста ещё нет — сохрани любую задачу, он создастся сам.", "err"); return; }
+  let gistId = getGistId();
+  if(!gistId){
+    gistId = await findGist();
+    if(gistId){
+      localStorage.setItem(GIST_KEY, gistId);
+      document.getElementById("ghGist").value = gistId;
+    } else {
+      setSyncStatus("Общего гиста ещё нет — отметь любую задачу, он создастся сам.", "err");
+      return;
+    }
+  }
   try {
     setSyncStatus("Читаю облако…");
     const g = await gh("/gists/" + gistId);
